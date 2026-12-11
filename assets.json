@@ -1,0 +1,120 @@
+{
+  "_note": "Single source of truth for every image on the site. To swap an image, drop the new file in img/ and change only the `file` value here, then re-run build.py. Nothing else references an image path. A role with `file: null` renders as a reserved slot at the right ratio instead of a broken image. `surface` names the palette colour the image sits on; it is measured from the image's own border, not chosen.",
+  "roles": {
+    "homepage-hero-desktop": {
+      "file": "homepage-hero-desktop.webp",
+      "w": 1493,
+      "h": 640,
+      "alt": "The World Map in walnut on a pale wall above a low sofa, seen across a wide, sunlit living room.",
+      "surface": "chalk"
+    },
+    "homepage-hero-mobile": {
+      "file": "homepage-hero-mobile.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "The World Map in walnut filling a tall wall beside a slim floor lamp.",
+      "surface": "chalk"
+    },
+    "product-master": {
+      "file": "product-master.webp",
+      "w": 1024,
+      "h": 1024,
+      "alt": "The World Map in walnut mounted alone on a plain wall, continents cut as separate layered pieces.",
+      "surface": "chalk"
+    },
+    "product-lifestyle": {
+      "file": "product-lifestyle.webp",
+      "w": 1024,
+      "h": 1024,
+      "alt": "The map above a linen sofa, with a walnut side table and a woven rug.",
+      "surface": "chalk"
+    },
+    "product-detail": {
+      "file": "product-detail.webp",
+      "w": 1024,
+      "h": 1024,
+      "alt": "Close view of Europe and North Africa, showing the walnut grain and the routed borders between countries.",
+      "surface": "chalk"
+    },
+    "product-angle": {
+      "file": "product-angle.webp",
+      "w": 1248,
+      "h": 832,
+      "alt": "The map seen at an angle across a room, raised off the wall so each piece casts its own shadow.",
+      "surface": "chalk"
+    },
+    "product-dimensions": {
+      "file": "product-dimensions.webp",
+      "w": 1024,
+      "h": 1024,
+      "alt": "Scale drawing of the three sizes: small 90 by 50 centimetres, medium 120 by 70, large 150 by 85.",
+      "surface": "paper"
+    },
+    "arc-lamp-main": {
+      "file": "arc-lamp-main.webp",
+      "w": 1024,
+      "h": 1024,
+      "alt": "The Arc Table Lamp on a travertine plinth against a plain plaster wall, its curved walnut body rising to an ivory linen shade.",
+      "surface": "stone"
+    },
+    "arc-lamp-lifestyle": {
+      "file": "arc-lamp-lifestyle.webp",
+      "w": 1152,
+      "h": 864,
+      "alt": "The lamp on a walnut bedside table in a bedroom, morning light falling across the linen bed.",
+      "surface": "stone"
+    },
+    "arc-lamp-lit": {
+      "file": "arc-lamp-lit.webp",
+      "w": 1152,
+      "h": 864,
+      "alt": "The lamp switched on beside a sofa, casting a warm pool of light up the wall.",
+      "surface": "stone"
+    },
+    "arc-lamp-detail": {
+      "file": "arc-lamp-detail.webp",
+      "w": 1024,
+      "h": 1024,
+      "alt": "Close view of the walnut base and the brass stem meeting the woven linen shade.",
+      "surface": "stone"
+    },
+    "arc-lamp-dimensions": {
+      "file": "arc-lamp-dimensions.webp",
+      "w": 1024,
+      "h": 1024,
+      "alt": "Scale drawing of the lamp: 48 cm overall height, 22 cm base width, 28 cm shade diameter, 20 cm shade height.",
+      "surface": "paper"
+    },
+    "brand-story": {
+      "file": "brand-story.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "The map on a quiet wall above a pale sofa, lit from one side.",
+      "surface": "chalk"
+    },
+    "room-before": {
+      "file": null,
+      "w": 1248,
+      "h": 832,
+      "alt": "The same wall before the map is mounted.",
+      "slot": "Empty-room frame for the before-and-after comparison. The section stays hidden until this arrives.",
+      "surface": "chalk"
+    },
+    "packaging": {
+      "file": null,
+      "w": 1024,
+      "h": 1024,
+      "alt": "",
+      "slot": "The protective gift box, for the product page's included-items row.",
+      "surface": "chalk"
+    },
+    "collection-objects": {
+      "file": null,
+      "w": 1024,
+      "h": 1024,
+      "alt": "",
+      "slot": "Lead image for the Objects category, which is reserved and holds no product yet.",
+      "surface": "chalk"
+    }
+  }
+}

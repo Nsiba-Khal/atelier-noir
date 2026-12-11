@@ -1,0 +1,231 @@
+{
+  "_note": "Fictional catalogue for a portfolio concept store. Prices are concept pricing and are stated as such on the site. A product with one entry in `sizes` renders without a size selector; the entry still carries the price the bag reads.",
+  "brand": "ATELIER NOIR",
+  "currency": "AED",
+  "products": [
+    {
+      "handle": "world-map-walnut",
+      "category": "Wall Art",
+      "title": "The World Map — Walnut Edition",
+      "shortTitle": "The World Map",
+      "from": 899,
+      "lede": "A sculptural interpretation of the world, crafted in natural walnut and designed to bring a sense of discovery and character to contemporary interiors.",
+      "body": "Its layered construction creates subtle dimensionality, while the natural wood finish introduces warmth and texture.",
+      "sizes": [
+        {
+          "id": "s",
+          "name": "Small",
+          "dims": "90 × 50 cm",
+          "w": 90,
+          "h": 50,
+          "price": 899,
+          "default": true
+        },
+        {
+          "id": "m",
+          "name": "Medium",
+          "dims": "120 × 70 cm",
+          "w": 120,
+          "h": 70,
+          "price": 1190
+        },
+        {
+          "id": "l",
+          "name": "Large",
+          "dims": "150 × 85 cm",
+          "w": 150,
+          "h": 85,
+          "price": 1490
+        }
+      ],
+      "specs": [
+        [
+          "Material",
+          "Natural walnut veneer over engineered wood."
+        ],
+        [
+          "Finish",
+          "Matte natural walnut."
+        ],
+        [
+          "Construction",
+          "Three-layer dimensional design."
+        ],
+        [
+          "Profile",
+          "12 mm."
+        ],
+        [
+          "Mounting",
+          "Concealed wall mounting system."
+        ],
+        [
+          "Warranty",
+          "2 years."
+        ]
+      ],
+      "included": [
+        "Wall mounting kit",
+        "Installation guide",
+        "Care card",
+        "Premium protective gift box"
+      ],
+      "origin": "Designed in Europe.",
+      "weightNote": "Medium size weight: 2.8 kg.",
+      "gallery": [
+        "product-master",
+        "product-lifestyle",
+        "product-detail",
+        "product-angle",
+        "product-dimensions"
+      ],
+      "page": "world-map-walnut.html",
+      "nav": "Wall Art",
+      "cardMeta": "Wall Art · Three sizes",
+      "hero": "product-master",
+      "sizeLabel": "Size",
+      "dimensions": [
+        [
+          "Small",
+          "90 × 50 cm."
+        ],
+        [
+          "Medium",
+          "120 × 70 cm."
+        ],
+        [
+          "Large",
+          "150 × 85 cm."
+        ]
+      ],
+      "care": [
+        [
+          "Walnut",
+          "Dust with a dry, soft cloth along the grain."
+        ],
+        [
+          "Avoid",
+          "Water, solvents and direct, sustained sunlight, which will lighten any natural timber over time."
+        ]
+      ],
+      "editorial": {
+        "eyebrow": "Material",
+        "heading": "The beauty of natural walnut.",
+        "image": "product-angle",
+        "paras": [
+          "Walnut is a warm, mid-brown timber with a long, open grain that shifts between chocolate and honey as the light moves across it. No two panels carry the same figure, so the continents read as individual pieces rather than a printed surface.",
+          "The matte finish keeps the wood tactile instead of glossy, and the three layers hold the piece 12 mm off the wall — enough for each shape to cast a soft shadow of its own through the day."
+        ]
+      }
+    },
+    {
+      "handle": "arc-table-lamp",
+      "page": "arc-table-lamp.html",
+      "category": "Lighting",
+      "nav": "Lighting",
+      "title": "The Arc Table Lamp",
+      "shortTitle": "The Arc Table Lamp",
+      "cardMeta": "Lighting · One size",
+      "hero": "arc-lamp-main",
+      "from": 890,
+      "lede": "A sculptural lighting piece defined by the natural warmth of walnut and the softness of linen.",
+      "body": "The Arc Table Lamp brings an understated architectural presence to contemporary interiors. Its gently curved wooden structure creates an elegant silhouette, complemented by a natural ivory linen shade that diffuses a warm, inviting light. Designed to be both functional and sculptural, it is an object that feels equally at home on a bedside table, console, or considered living space.",
+      "sizes": [
+        {
+          "id": "one",
+          "name": "One size",
+          "dims": "H 48 × W 22 cm",
+          "price": 890,
+          "default": true
+        }
+      ],
+      "specs": [
+        [
+          "Material",
+          "Solid walnut wood."
+        ],
+        [
+          "Shade",
+          "Natural ivory linen."
+        ],
+        [
+          "Finish",
+          "Matte natural walnut."
+        ],
+        [
+          "Light temperature",
+          "2700K warm white."
+        ],
+        [
+          "Bulb fitting",
+          "E27."
+        ],
+        [
+          "Recommended bulb",
+          "8W LED."
+        ]
+      ],
+      "dimensions": [
+        [
+          "Overall height",
+          "48 cm."
+        ],
+        [
+          "Base width",
+          "22 cm."
+        ],
+        [
+          "Shade diameter",
+          "28 cm."
+        ],
+        [
+          "Shade height",
+          "20 cm."
+        ],
+        [
+          "Cable length",
+          "180 cm."
+        ],
+        [
+          "Weight",
+          "2.8 kg."
+        ]
+      ],
+      "care": [
+        [
+          "Wooden base",
+          "Dust regularly using a soft dry cloth. Avoid prolonged exposure to direct sunlight and excessive moisture."
+        ],
+        [
+          "Linen shade",
+          "Gently remove dust using a soft brush. Avoid direct contact with water and harsh cleaning products."
+        ],
+        [
+          "General care",
+          "Switch off and unplug the lamp before cleaning. Allow it to cool before handling."
+        ]
+      ],
+      "included": [
+        "Protective packaging",
+        "Care card"
+      ],
+      "origin": "Designed in Europe.",
+      "gallery": [
+        "arc-lamp-main",
+        "arc-lamp-lifestyle",
+        "arc-lamp-lit",
+        "arc-lamp-detail",
+        "arc-lamp-dimensions"
+      ],
+      "editorial": {
+        "eyebrow": "Material",
+        "heading": "Walnut, turned and softened.",
+        "image": "arc-lamp-lit",
+        "paras": [
+          "The base is solid walnut rather than a veneer, so the curve is cut through the timber itself and the grain runs with the form instead of across it. Left matte, it keeps the slight warmth of the wood under lamplight and takes a fingerprint the way wood does.",
+          "The shade is natural ivory linen. Woven rather than printed, it holds its own texture against the light: switched off it reads as a plain cylinder, switched on the weave shows through and the 2700K bulb turns the whole shade into the light source."
+        ]
+      }
+    }
+  ]
+}
