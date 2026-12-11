@@ -214,7 +214,7 @@ svg{display:block}
 
 /* a hairline row of facts */
 .facts{display:flex;flex-wrap:wrap;gap:0;border-top:var(--hair);border-bottom:var(--hair)}
-.facts div{flex:1 1 180px;padding:var(--sp-5) var(--sp-5) var(--sp-5) 0;
+.facts div{flex:1 1 180px;padding:var(--sp-5) var(--sp-4);text-align:center;
   border-right:var(--hair)}
 .facts div:last-child{border-right:0}
 .facts dt{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
@@ -248,14 +248,15 @@ svg{display:block}
    stagger so the pair reads as a composition and not a marketplace row. */
 .duo{row-gap:var(--sp-9)}
 .duo-i{grid-column:span 6;display:flex;flex-direction:column;gap:var(--sp-5);
-  align-items:flex-start}
-.duo-i + .duo-i{margin-top:var(--sp-9)}
+  align-items:stretch;height:100%}
 .duo-img{display:block;width:100%;overflow:hidden}
 .duo-img img{width:100%;aspect-ratio:1;object-fit:cover;
   transition:transform .8s var(--ease)}
 .duo-img:hover img{transform:scale(1.025)}
-.duo-txt{display:flex;flex-direction:column;gap:var(--sp-4);align-items:flex-start}
+.duo-txt{display:flex;flex:1;flex-direction:column;gap:var(--sp-4);align-items:flex-start}
 .duo-txt .lede{max-width:40ch}
+/* prices and links line up across the pair however long the copy runs */
+.duo-txt .feature-price{margin-top:auto}
 .feature-img{grid-column:1/8;background:var(--chalk)}
 .feature-img img{width:100%;aspect-ratio:1;object-fit:cover}
 .feature-txt{grid-column:9/13;display:flex;flex-direction:column;gap:var(--sp-5);
@@ -311,6 +312,9 @@ svg{display:block}
 .foot-col li{margin-bottom:10px}
 .foot-col a{font-size:13px;color:var(--ink-2);transition:color var(--t)}
 .foot-col a:hover{color:var(--ink)}
+.soon{font-size:13px;color:var(--ink-2);display:flex;align-items:baseline;gap:8px}
+.soon i{font-style:normal;font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-2);border:1px solid var(--stone);padding:2px 6px;line-height:1.4}
 .foot-end{display:flex;flex-wrap:wrap;gap:var(--sp-4) var(--sp-6);
   justify-content:space-between;align-items:baseline;
   margin-top:var(--band);padding-top:var(--sp-5);border-top:var(--hair);
@@ -344,7 +348,12 @@ svg{display:block}
 .pdp{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);
   padding-top:var(--sp-7)}
 .gallery{grid-column:1/8;display:flex;flex-direction:column;gap:var(--gap)}
-.shot{background:var(--chalk);overflow:hidden;cursor:zoom-in}
+.shot{background:var(--chalk);overflow:hidden;cursor:zoom-in;position:relative}
+.zoom{position:absolute;right:var(--sp-4);bottom:var(--sp-4);width:40px;height:40px;
+  display:grid;place-items:center;border-radius:50%;background:var(--paper);
+  color:var(--ink);border:1px solid var(--stone);opacity:.82;
+  transition:opacity var(--t),transform var(--t)}
+.shot:hover .zoom,.shot:focus-visible .zoom{opacity:1;transform:scale(1.06)}
 .shot img{width:100%;object-fit:cover;aspect-ratio:1}
 .shot.wide img{aspect-ratio:3/2}
 .shot.four3 img{aspect-ratio:4/3}
@@ -401,7 +410,13 @@ svg{display:block}
 .lb{position:fixed;inset:0;z-index:110;background:var(--paper);display:none;
   place-items:center}
 .lb.on{display:grid}
-.lb img{max-width:92vw;max-height:84vh;object-fit:contain}
+.lb-stage{max-width:92vw;max-height:84vh;overflow:hidden;display:grid;place-items:center}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain;cursor:zoom-in;
+  transition:transform .35s var(--ease)}
+.lb-stage.zoomed{cursor:zoom-out}
+.lb-stage.zoomed img{transform:scale(2.4);cursor:zoom-out;transition:transform .12s linear}
+.lb-zoom{position:absolute;top:16px;right:64px}
+.lb-zoom[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .lb-close{position:absolute;top:16px;right:16px}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;
   display:grid;place-items:center;background:var(--paper);border:1px solid var(--stone)}
@@ -483,8 +498,7 @@ svg{display:block}
   .news-f{margin-top:var(--sp-5)}
   .foot-col{grid-column:span 6}
   .coll-grid > .card{grid-column:span 12}
-  .duo-i{grid-column:1/13}
-  .duo-i + .duo-i{margin-top:0}
+  .duo-i{grid-column:1/13;height:auto}
   .pillars li{grid-template-columns:1fr;gap:var(--sp-3)}
   .story-p,.story-lede{grid-column:1/13}
   .story-img img{aspect-ratio:4/3}

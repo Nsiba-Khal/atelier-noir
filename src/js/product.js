@@ -91,9 +91,33 @@
       lb = $('#lightbox'),
       lbImg = $('#lb-img'),
       lbCap = $('#lb-cap'),
-      at = 0, returnTo = null;
+      stage = $('#lb-stage'),
+      zoomBtn = $('#lb-zoom'),
+      at = 0, returnTo = null, zoomed = false;
+
+  /* -- magnifier ------------------------------------------------------
+     The image scales about the point under the pointer, so moving the
+     mouse pans across the picture instead of only enlarging its middle. */
+  function origin(e) {
+    var r = lbImg.getBoundingClientRect(),
+        x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)),
+        y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+    lbImg.style.transformOrigin = x + '% ' + y + '%';
+  }
+  function setZoom(on, e) {
+    zoomed = !!on;
+    stage.classList.toggle('zoomed', zoomed);
+    zoomBtn.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
+    zoomBtn.setAttribute('aria-label', zoomed ? 'Reduce this image' : 'Magnify this image');
+    if (zoomed && e) origin(e);
+    else lbImg.style.transformOrigin = '50% 50%';
+  }
+  lbImg.addEventListener('click', function (e) { setZoom(!zoomed, e); });
+  zoomBtn.addEventListener('click', function () { setZoom(!zoomed); });
+  stage.addEventListener('mousemove', function (e) { if (zoomed) origin(e); });
 
   function show(i) {
+    setZoom(false);
     at = (i + shots.length) % shots.length;
     var im = shots[at].querySelector('img');
     lbImg.src = im.src;
@@ -109,6 +133,7 @@
     $('#lb-close').focus();
   }
   function closeLb() {
+    setZoom(false);
     lb.classList.remove('on');
     lb.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -126,7 +151,11 @@
   $('#lb-next').addEventListener('click', function () { show(at + 1); });
   document.addEventListener('keydown', function (e) {
     if (!lb.classList.contains('on')) return;
-    if (e.key === 'Escape') { e.stopPropagation(); closeLb(); }
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      if (zoomed) { setZoom(false); return; }   /* unzoom first, then close */
+      closeLb();
+    }
     if (e.key === 'ArrowLeft') show(at - 1);
     if (e.key === 'ArrowRight') show(at + 1);
   });

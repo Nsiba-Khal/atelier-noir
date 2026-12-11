@@ -39,6 +39,7 @@ _P = {
     "left":   '<path d="M19.5 12h-15m5.6-5.6L4.5 12l5.6 5.6"/>',
     "lock":   '<rect x="5" y="10.5" width="14" height="9" rx="1"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
     "box":    '<path d="M12 4.2 20 8v8l-8 3.8L4 16V8z"/><path d="M4 8l8 3.8L20 8M12 11.8v8"/>',
+    "zoom":   '<circle cx="10.6" cy="10.6" r="6"/><path d="m15 15 4.4 4.4M10.6 8.2v4.8M8.2 10.6h4.8"/>',
     "bulb":   '<path d="M12 3.6a5.2 5.2 0 0 0-3 9.5v2.3h6v-2.3a5.2 5.2 0 0 0-3-9.5z"/><path d="M10 18.1h4M10.6 20.4h2.8"/>',
     "tool":   '<path d="M14.8 5.6a3.8 3.8 0 0 0-5 4.8l-5 5a1.6 1.6 0 0 0 2.3 2.3l5-5a3.8 3.8 0 0 0 4.8-5l-2.3 2.3-2-2z"/>',
 }
@@ -174,21 +175,26 @@ def overlays():
     }
 
 
+# Each entry is (label, href). An href of None is a line that is not yet a
+# place to go — rendered as text with a note, never as a link that lies.
 FOOT_COLS = [
-    ("Explore", ["Shop All", "Wall Art", "Lighting", "Objects"]),
-    ("About", ["Our Story", "Our Philosophy", "Contact"]),
-    ("Customer Care", ["Shipping &amp; Delivery", "Returns", "FAQs", "Care Guide"]),
-    ("Social", ["Instagram", "Pinterest"]),
+    ("Explore", [("Shop All", "collection.html")]
+     + [(c, "collection.html#" + slug(c)) if in_cat(c) else (c, None) for c in CATEGORIES]),
+    ("About", [("Our Story", "story.html"), ("Our Philosophy", "story.html"),
+               ("Contact", "#contact")]),
+    ("Customer Care", [("Shipping &amp; Delivery", "#shipping"), ("Returns", "#returns"),
+                       ("FAQs", "#faqs"), ("Care Guide", "#care")]),
+    ("Social", [("Instagram", "#instagram"), ("Pinterest", "#pinterest")]),
 ]
 
 
 def footer():
     cols = "".join(
         '<div class="foot-col"><h3>%s</h3><ul>%s</ul></div>'
-        % (title, "".join('<li><a href="%s">%s</a></li>'
-                          % ("story.html" if l in ("Our Story", "Our Philosophy") else
-                             ("collection.html" if title == "Explore" else "#" + l.split("&")[0].strip().lower().replace(" ", "-")), l)
-                          for l in links))
+        % (title, "".join(
+            ('<li><a href="%s">%s</a></li>' % (href, label)) if href else
+            ('<li><span class="soon">%s<i>Coming soon</i></span></li>' % label)
+            for label, href in links))
         for title, links in FOOT_COLS
     )
     return """
@@ -549,9 +555,9 @@ def product_page(p):
 
     gallery = "".join(
         '<figure class="shot%s" style="background:var(--%s)" tabindex="0" role="button" '
-        'aria-label="Open image %d of %d">%s</figure>'
+        'aria-label="Enlarge image %d of %d">%s<span class="zoom" aria-hidden="true">%s</span></figure>'
         % (shot_class(r), ASSETS[r].get("surface", "chalk"), i + 1, len(p["gallery"]),
-           img(r, eager=(i == 0), sizes="(max-width:860px) 84vw, 50vw"))
+           img(r, eager=(i == 0), sizes="(max-width:860px) 84vw, 50vw"), icon("zoom", 17))
         for i, r in enumerate(p["gallery"])
     )
 
@@ -621,8 +627,12 @@ def product_page(p):
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Product image" aria-hidden="true">
   <button class="icon-btn lb-close" type="button" id="lb-close" aria-label="Close">%(close)s</button>
   <button class="lb-nav lb-prev" type="button" id="lb-prev" aria-label="Previous image">%(left)s</button>
-  <img id="lb-img" src="%(lbSrc)s" alt="%(lbAlt)s">
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" src="%(lbSrc)s" alt="%(lbAlt)s">
+  </div>
   <button class="lb-nav lb-next" type="button" id="lb-next" aria-label="Next image">%(right)s</button>
+  <button class="icon-btn lb-zoom" type="button" id="lb-zoom" aria-pressed="false"
+    aria-label="Magnify this image">%(zoom)s</button>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 """ % {
@@ -649,6 +659,7 @@ def product_page(p):
         "edParas": "".join('<p class="lede">%s</p>' % x for x in ed["paras"]),
         "related": related(p), "news": newsletter(),
         "close": icon("close", 20), "left": icon("left", 18), "right": icon("right", 18),
+        "zoom": icon("zoom", 19),
         "lbSrc": "img/" + ASSETS[p["gallery"][0]]["file"],
         "lbAlt": ASSETS[p["gallery"][0]]["alt"].replace('"', "&quot;"),
     }
