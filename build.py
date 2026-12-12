@@ -41,6 +41,7 @@ _P = {
     "box":    '<path d="M12 4.2 20 8v8l-8 3.8L4 16V8z"/><path d="M4 8l8 3.8L20 8M12 11.8v8"/>',
     "zoom":   '<circle cx="10.6" cy="10.6" r="6"/><path d="m15 15 4.4 4.4M10.6 8.2v4.8M8.2 10.6h4.8"/>',
     "bulb":   '<path d="M12 3.6a5.2 5.2 0 0 0-3 9.5v2.3h6v-2.3a5.2 5.2 0 0 0-3-9.5z"/><path d="M10 18.1h4M10.6 20.4h2.8"/>',
+    "clock": '<path d="M12 4.2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6M12 7.9v4.3l3 1.9"/>',
     "vessel": '<path d="M9.5 3.4h5M10.2 3.4v2.3c0 1.1-.5 2.1-1.4 2.8C7 9.8 6.2 11.6 6.2 13.5V18'
               'a3 3 0 0 0 3 3h5.6a3 3 0 0 0 3-3v-4.5c0-1.9-.8-3.7-2.6-5-.9-.7-1.4-1.7-1.4-2.8V3.4"/>',
     "tool":   '<path d="M14.8 5.6a3.8 3.8 0 0 0-5 4.8l-5 5a1.6 1.6 0 0 0 2.3 2.3l5-5a3.8 3.8 0 0 0 4.8-5l-2.3 2.3-2-2z"/>',
@@ -566,12 +567,16 @@ def product_page(p):
         <span class="dims" id="dims">%s</span>
       </div>""" % default["dims"]
 
+    # A gallery may name a picture that has not been supplied yet. The role
+    # holds its place in the sequence; the page shows what exists rather than
+    # an empty frame a shopper would read as a fault.
+    shown = [r for r in p["gallery"] if ASSETS[r]["file"]]
     gallery = "".join(
         '<figure class="shot%s" style="background:var(--%s)" tabindex="0" role="button" '
         'aria-label="Enlarge image %d of %d">%s<span class="zoom" aria-hidden="true">%s</span></figure>'
-        % (shot_class(r), ASSETS[r].get("surface", "chalk"), i + 1, len(p["gallery"]),
+        % (shot_class(r), ASSETS[r].get("surface", "chalk"), i + 1, len(shown),
            img(r, eager=(i == 0), sizes="(max-width:860px) 84vw, 50vw"), icon("zoom", 17))
-        for i, r in enumerate(p["gallery"])
+        for i, r in enumerate(shown)
     )
 
     spec = "".join("<dt>%s</dt><dd>%s</dd>" % (k, v) for k, v in p["specs"])
@@ -586,7 +591,58 @@ def product_page(p):
                       % p["weightNote"])
     assure = [(icon(k, 17), label) for k, label in p["assure"]]
 
-    ed = p["editorial"]
+    def dl(rows):
+        return '<dl class="spec">%s</dl>' % "".join(
+            "<dt>%s</dt><dd>%s</dd>" % (k, v) for k, v in rows)
+
+    def note(key, top=16):
+        return ('<p style="margin-top:%dpx">%s</p>' % (top, p[key])) if p.get(key) else ""
+
+    # Each panel is built only if the product asks for it, so a piece with a
+    # movement gets a movement panel and one without never shows an empty heading.
+    PANEL = {
+        "overview": lambda: '<p>%s</p><dl class="spec" style="margin-top:16px">%s</dl>%s'
+                            % (p["body"], spec, note("origin")),
+        "materials": lambda: dl(p["materials"]),
+        "care": lambda: dl(p["care"]) + note("careNote"),
+        "movement": lambda: dl(p["movement"]),
+        "dimensions": lambda: '<dl class="spec">%s</dl>%s%s'
+                              '<p class="eyebrow" style="margin-top:20px">In the box</p>'
+                              '<ul class="dotlist" style="margin-top:10px">%s</ul>'
+                              % (dims, dims_extra, note("dimensionsNote"), included),
+        "shipping": lambda: "<p>Complimentary delivery on orders over %s. Returns are accepted "
+                            "within 30 days in the original packaging.</p>"
+                            "<p style=\"margin-top:12px\">Atelier Noir is a concept store built "
+                            "for a portfolio, so no order is ever placed and no delivery date is "
+                            "promised.</p>" % money(1000),
+    }
+    panels = "".join(
+        accordion(i + 1, title, PANEL[block](), i == 0)
+        for i, (block, title) in enumerate(p["panels"]))
+
+    # One editorial band or several; several alternate sides so the page reads
+    # as a column rather than a list.
+    eds = p["editorial"]
+    if isinstance(eds, dict):
+        eds = [eds]
+    bands = "".join("""
+<section class="band%s" style="margin-top:%s">
+  <div class="shell grid split%s">
+    <div class="split-img">%s</div>
+    <div class="split-txt">
+      <p class="eyebrow">%s</p>
+      <h2 class="d2">%s</h2>
+      %s
+    </div>
+  </div>
+</section>""" % (" band-t" if i == 0 else "",
+                 "var(--band)" if i == 0 else "0",
+                 " rev" if i % 2 else "",
+                 img(e["image"] if ASSETS[e["image"]]["file"] else p["hero"],
+                     sizes="(max-width:860px) 100vw, 48vw"),
+                 e["eyebrow"], e["heading"],
+                 "".join('<p class="lede">%s</p>' % x for x in e["paras"]))
+        for i, e in enumerate(eds))
     return """
 <div class="shell">
   <div class="pdp grid" id="pdp" data-handle="%(handle)s">
@@ -610,22 +666,13 @@ def product_page(p):
       <ul class="assure">%(assure)s</ul>
 
       <div class="acc">
-        %(a1)s%(a2)s%(a3)s%(a4)s
+        %(panels)s
       </div>
     </div>
   </div>
 </div>
 
-<section class="band band-t" style="margin-top:var(--band)">
-  <div class="shell grid split">
-    <div class="split-img">%(edImg)s</div>
-    <div class="split-txt">
-      <p class="eyebrow">%(edEye)s</p>
-      <h2 class="d2">%(edHead)s</h2>
-      %(edParas)s
-    </div>
-  </div>
-</section>
+%(bands)s
 
 %(related)s
 
@@ -647,28 +694,12 @@ def product_page(p):
         "price": money(default["price"]), "lede": p["lede"], "size": size_block,
         "minus": icon("minus", 14), "plus": icon("plus", 14),
         "assure": "".join("<li>%s %s</li>" % a for a in assure),
-        "a1": accordion(1, "Product details",
-                        '<p>%s</p><dl class="spec" style="margin-top:16px">%s</dl>'
-                        '<p style="margin-top:16px">%s</p>' % (p["body"], spec, p["origin"]), True),
-        "a2": accordion(2, "Materials &amp; care", '<dl class="spec">%s</dl>' % care),
-        "a3": accordion(3, "Dimensions &amp; specifications",
-                        '<dl class="spec">%s</dl>%s'
-                        '<p class="eyebrow" style="margin-top:20px">In the box</p>'
-                        '<ul class="dotlist" style="margin-top:10px">%s</ul>'
-                        % (dims, dims_extra, included)),
-        "a4": accordion(4, "Shipping &amp; returns",
-                        "<p>Complimentary delivery on orders over %s. Returns are accepted within 30 days "
-                        "in the original packaging.</p>"
-                        "<p style=\"margin-top:12px\">Atelier Noir is a concept store built for a portfolio, "
-                        "so no order is ever placed and no delivery date is promised.</p>" % money(1000)),
-        "edImg": img(ed["image"], sizes="(max-width:860px) 100vw, 48vw"),
-        "edEye": ed["eyebrow"], "edHead": ed["heading"],
-        "edParas": "".join('<p class="lede">%s</p>' % x for x in ed["paras"]),
+        "panels": panels, "bands": bands,
         "related": related(p), "news": newsletter(),
         "close": icon("close", 20), "left": icon("left", 18), "right": icon("right", 18),
         "zoom": icon("zoom", 19),
-        "lbSrc": "img/" + ASSETS[p["gallery"][0]]["file"],
-        "lbAlt": ASSETS[p["gallery"][0]]["alt"].replace('"', "&quot;"),
+        "lbSrc": "img/" + ASSETS[shown[0]]["file"],
+        "lbAlt": ASSETS[shown[0]]["alt"].replace('"', "&quot;"),
     }
 
 

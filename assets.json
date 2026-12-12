@@ -92,6 +92,64 @@
       "alt": "Care guide for the lamp: dust the walnut base with a soft dry cloth and keep it out of direct sunlight and damp; brush the linen shade and keep it away from water and harsh cleaners; switch off and unplug before cleaning, and let it cool before handling.",
       "surface": "paper"
     },
+    "solis-hero": {
+      "file": "solis-hero.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "The Solis clock seen at three-quarters on a pale surface: a rounded square of travertine with a recessed dial and slim brass hands.",
+      "surface": "stone"
+    },
+    "solis-front": {
+      "file": null,
+      "w": 895,
+      "h": 1120,
+      "alt": "The clock straight on, square to the camera.",
+      "slot": "Front-on studio view. Second in the gallery sequence; the gallery skips it until the file arrives.",
+      "surface": "stone"
+    },
+    "solis-detail": {
+      "file": "solis-detail.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "Close view of the dial, showing the porous travertine face and the brushed brass hands and baton markers.",
+      "surface": "sand"
+    },
+    "solis-lifestyle": {
+      "file": "solis-lifestyle.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "The clock on a walnut console beside a stack of books, afternoon light falling across the plaster wall behind it.",
+      "surface": "stone"
+    },
+    "solis-dimensions": {
+      "file": "solis-dimensions.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "Scale drawing of the clock from the front, the side and at an angle: 18 cm wide, 15 cm high, 4 cm deep, in honed natural travertine.",
+      "surface": "paper"
+    },
+    "solis-exploded": {
+      "file": "solis-exploded.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "Exploded drawing of the clock's six parts: brass hands, twelve brass baton markers, the recessed stone dial, the solid travertine casing, the quartz movement and the rear battery cover.",
+      "surface": "paper"
+    },
+    "solis-materials": {
+      "file": null,
+      "w": 895,
+      "h": 1120,
+      "alt": "Breakdown of the three materials the clock is made from.",
+      "slot": "Materials sheet — travertine, champagne brass and the quartz movement. Seventh in the gallery, and the picture for the Materials and craftsmanship section, which falls back to the dial close-up until it arrives.",
+      "surface": "paper"
+    },
+    "solis-care": {
+      "file": "solis-care.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "Care guide: dust with a soft dry microfibre cloth, avoid acidic cleaners and abrasives, blot spills at once and avoid prolonged moisture, and replace the AA battery when needed.",
+      "surface": "paper"
+    },
     "vessel-main": {
       "file": "vessel-main.webp",
       "w": 895,

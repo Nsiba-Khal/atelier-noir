@@ -130,6 +130,24 @@
           "tool",
           "Mounting kit included"
         ]
+      ],
+      "panels": [
+        [
+          "overview",
+          "Product details"
+        ],
+        [
+          "care",
+          "Materials &amp; care"
+        ],
+        [
+          "dimensions",
+          "Dimensions &amp; specifications"
+        ],
+        [
+          "shipping",
+          "Shipping &amp; returns"
+        ]
       ]
     },
     {
@@ -254,6 +272,24 @@
           "bulb",
           "E27 fitting, 2700K"
         ]
+      ],
+      "panels": [
+        [
+          "overview",
+          "Product details"
+        ],
+        [
+          "care",
+          "Materials &amp; care"
+        ],
+        [
+          "dimensions",
+          "Dimensions &amp; specifications"
+        ],
+        [
+          "shipping",
+          "Shipping &amp; returns"
+        ]
       ]
     },
     {
@@ -374,6 +410,228 @@
         "vessel-styled",
         "vessel-detail",
         "vessel-dimensions"
+      ],
+      "panels": [
+        [
+          "overview",
+          "Product details"
+        ],
+        [
+          "care",
+          "Materials &amp; care"
+        ],
+        [
+          "dimensions",
+          "Dimensions &amp; specifications"
+        ],
+        [
+          "shipping",
+          "Shipping &amp; returns"
+        ]
+      ]
+    },
+    {
+      "handle": "solis-table-clock",
+      "page": "solis-table-clock.html",
+      "category": "Decorative Objects",
+      "nav": "Objects",
+      "title": "The Solis Travertine Table Clock",
+      "shortTitle": "The Solis",
+      "cardMeta": "Decorative Objects · One size",
+      "hero": "solis-hero",
+      "from": 790,
+      "lede": "A sculptural interpretation of time, cut from honed travertine and marked in champagne brass.",
+      "body": "The Solis Table Clock combines the natural character of honed travertine with understated champagne-brass detailing. Its architectural silhouette, tactile stone surface and minimal dial create an object that feels equally at home on a bedside table, a living room console or a thoughtfully curated workspace. It is designed to bring together function, material and timeless form.",
+      "sizes": [
+        {
+          "id": "one",
+          "name": "One size",
+          "dims": "W 18 × H 15 cm",
+          "price": 790,
+          "default": true
+        }
+      ],
+      "specs": [
+        [
+          "Material",
+          "Natural travertine stone."
+        ],
+        [
+          "Finish",
+          "Honed matte."
+        ],
+        [
+          "Colour",
+          "Warm natural beige."
+        ],
+        [
+          "Shape",
+          "Rounded rectangular architectural silhouette."
+        ],
+        [
+          "Dial",
+          "Minimal circular integrated dial."
+        ],
+        [
+          "Hands",
+          "Brushed champagne brass."
+        ]
+      ],
+      "materials": [
+        [
+          "Natural travertine",
+          "A naturally occurring limestone characterised by subtle pores, mineral variations and warm tonal differences."
+        ],
+        [
+          "Champagne brass",
+          "Brushed metallic detailing, used for the clock hands and the hour markers."
+        ],
+        [
+          "Quartz movement",
+          "A silent quartz mechanism, powered by a replaceable AA battery."
+        ],
+        [
+          "Construction",
+          "A travertine outer casing with an integrated clock face, brass hands and hour markers, a quartz movement and a rear battery compartment."
+        ]
+      ],
+      "movement": [
+        [
+          "Movement",
+          "Silent quartz movement."
+        ],
+        [
+          "Power",
+          "One replaceable AA battery."
+        ]
+      ],
+      "dimensions": [
+        [
+          "Width",
+          "18 cm."
+        ],
+        [
+          "Height",
+          "15 cm."
+        ],
+        [
+          "Depth",
+          "4 cm."
+        ]
+      ],
+      "dimensionsNote": "Thoughtfully proportioned to create a sculptural presence without overwhelming the surrounding space.",
+      "origin": "Designed in Europe.",
+      "weightNote": null,
+      "care": [
+        [
+          "Daily care",
+          "Dust gently using a soft, dry microfibre cloth."
+        ],
+        [
+          "Stone protection",
+          "Avoid acidic cleaners, harsh chemicals and abrasive materials."
+        ],
+        [
+          "Spills",
+          "Blot immediately with a clean, dry cloth, and avoid prolonged moisture exposure."
+        ],
+        [
+          "Battery care",
+          "Replace the AA battery when needed, following the manufacturer's instructions."
+        ]
+      ],
+      "careNote": "Natural travertine contains pores and mineral variations. These are inherent characteristics of the stone, and are what make each piece individual.",
+      "included": [
+        "Protective packaging",
+        "Care card"
+      ],
+      "assure": [
+        [
+          "lock",
+          "Secure checkout"
+        ],
+        [
+          "box",
+          "Carefully packaged"
+        ],
+        [
+          "clock",
+          "Silent quartz movement"
+        ]
+      ],
+      "panels": [
+        [
+          "overview",
+          "Product overview"
+        ],
+        [
+          "materials",
+          "Materials &amp; construction"
+        ],
+        [
+          "dimensions",
+          "Dimensions"
+        ],
+        [
+          "movement",
+          "Movement &amp; power"
+        ],
+        [
+          "care",
+          "Care instructions"
+        ],
+        [
+          "shipping",
+          "Shipping &amp; returns"
+        ]
+      ],
+      "editorial": [
+        {
+          "eyebrow": "Proportion",
+          "heading": "Eighteen by fifteen, four deep.",
+          "image": "solis-dimensions",
+          "paras": [
+            "Thoughtfully proportioned to create a sculptural presence without overwhelming the surrounding space.",
+            "Four centimetres deep is the whole argument: enough for the stone to read as a solid block rather than a face on a stand, shallow enough to sit on a shelf without taking the shelf over."
+          ]
+        },
+        {
+          "eyebrow": "Material",
+          "heading": "Travertine, brass, quartz.",
+          "image": "solis-detail",
+          "paras": [
+            "Travertine is a naturally occurring limestone, characterised by subtle pores, mineral variations and warm tonal differences. No two faces are the same, and the dial is cut from the same block as the case, so the banding runs straight through the recess instead of stopping at it.",
+            "Against that, champagne brass: brushed rather than polished, used for the hands and the twelve baton markers and nothing else. Behind the stone, a silent quartz movement on one replaceable AA battery."
+          ]
+        },
+        {
+          "eyebrow": "Construction",
+          "heading": "A solid block, opened up.",
+          "image": "solis-exploded",
+          "paras": [
+            "The casing is one piece of travertine with the dial recessed into its face. The twelve baton markers sit flush in the stone, the hands turn on a brass collar at the centre, and the quartz movement drops in from behind.",
+            "A flush panel closes the back over the battery compartment, so nothing of the mechanism shows from any angle the clock is meant to be seen from."
+          ]
+        },
+        {
+          "eyebrow": "Care",
+          "heading": "Stone asks for very little.",
+          "image": "solis-care",
+          "paras": [
+            "Dust gently with a soft, dry microfibre cloth. Avoid acidic cleaners, harsh chemicals and abrasive materials, blot spills immediately, and keep the stone out of prolonged moisture. Replace the AA battery when it is needed.",
+            "Natural travertine contains pores and mineral variations. These are inherent characteristics of the stone, and are what make each piece individual."
+          ]
+        }
+      ],
+      "gallery": [
+        "solis-hero",
+        "solis-front",
+        "solis-detail",
+        "solis-lifestyle",
+        "solis-dimensions",
+        "solis-exploded",
+        "solis-materials",
+        "solis-care"
       ]
     }
   ]
