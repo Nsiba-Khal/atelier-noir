@@ -41,6 +41,8 @@ _P = {
     "box":    '<path d="M12 4.2 20 8v8l-8 3.8L4 16V8z"/><path d="M4 8l8 3.8L20 8M12 11.8v8"/>',
     "zoom":   '<circle cx="10.6" cy="10.6" r="6"/><path d="m15 15 4.4 4.4M10.6 8.2v4.8M8.2 10.6h4.8"/>',
     "bulb":   '<path d="M12 3.6a5.2 5.2 0 0 0-3 9.5v2.3h6v-2.3a5.2 5.2 0 0 0-3-9.5z"/><path d="M10 18.1h4M10.6 20.4h2.8"/>',
+    "vessel": '<path d="M9.5 3.4h5M10.2 3.4v2.3c0 1.1-.5 2.1-1.4 2.8C7 9.8 6.2 11.6 6.2 13.5V18'
+              'a3 3 0 0 0 3 3h5.6a3 3 0 0 0 3-3v-4.5c0-1.9-.8-3.7-2.6-5-.9-.7-1.4-1.7-1.4-2.8V3.4"/>',
     "tool":   '<path d="M14.8 5.6a3.8 3.8 0 0 0-5 4.8l-5 5a1.6 1.6 0 0 0 2.3 2.3l5-5a3.8 3.8 0 0 0 4.8-5l-2.3 2.3-2-2z"/>',
 }
 
@@ -84,13 +86,13 @@ def panel(role, cls="", extra=""):
 
 
 # ───────────────────────────── chrome ─────────────────────────────
-NAV = [("Shop", "collection.html"), ("Wall Art", "collection.html#wall-art"),
-       ("Lighting", "collection.html#lighting"), ("Our Story", "story.html")]
-
 # Categories the store knows about. A category with no product is still listed
 # on the collection page, but disabled, so it is never shown as if it had stock.
-CATEGORIES = ["Wall Art", "Lighting", "Objects"]
+CATEGORIES = ["Wall Art", "Lighting", "Decorative Objects"]
 
+# The header has room for a word, not for a phrase. Only the nav abbreviates;
+# the breadcrumb, the card, the filter and the footer all say it in full.
+NAV_LABEL = {"Decorative Objects": "Objects"}
 
 def slug(s):
     return s.lower().replace(" ", "-")
@@ -98,6 +100,11 @@ def slug(s):
 
 def in_cat(c):
     return [p for p in PRODUCTS if p["category"] == c]
+
+
+NAV = ([("Shop", "collection.html")]
+       + [(NAV_LABEL.get(c, c), "collection.html#" + slug(c)) for c in CATEGORIES]
+       + [("Our Story", "story.html")])
 
 
 def header(active):
@@ -274,11 +281,12 @@ def page(title, desc, body, active, scripts=""):
 
 
 # ───────────────────────────── product card ─────────────────────────────
-def price_block(p, align=""):
-    """From-price for a product sold in several sizes, flat price for one."""
-    label = '<span class="meta"%s>From</span>' % (' style="display:block"' if align else "")
-    return "%s<span class=\"price\">%s</span>" % (
-        label if len(p["sizes"]) > 1 else "", money(p["from"]))
+def price_block(p):
+    """From-price for a product sold in several sizes, flat price for one. The
+    label stays on the price's own line: stacked above it, it made that card
+    one line taller than the rest and knocked the row out of alignment."""
+    label = '<span class="meta">From</span> ' if len(p["sizes"]) > 1 else ""
+    return '%s<span class="price">%s</span>' % (label, money(p["from"]))
 
 
 def card(p):
@@ -297,7 +305,7 @@ def card(p):
         "page": p["page"], "cat": slug(p["category"]), "num": p["from"],
         "surface": ASSETS[p["hero"]].get("surface", "chalk"),
         "img": img(p["hero"], sizes="(max-width:860px) 100vw, 48vw"),
-        "title": p["title"], "meta": p["cardMeta"], "price": price_block(p, align=True),
+        "title": p["title"], "meta": p["cardMeta"], "price": price_block(p),
     }
 
 
@@ -353,7 +361,7 @@ def home():
           within your space.</p>
       </div>
     </div>
-    <div class="grid duo">%(duo)s</div>
+    <div class="grid duo n%(n)d">%(duo)s</div>
   </div>
 </section>
 
@@ -416,6 +424,7 @@ def home():
                p["category"], p["title"], p["lede"], price_block(p), p["page"],
                icon("right", 14))
             for p in PRODUCTS),
+        "n": len(PRODUCTS),
         "count": {1: "One", 2: "Two", 3: "Three"}.get(len(PRODUCTS), str(len(PRODUCTS))),
         "story": img("brand-story", sizes="(max-width:860px) 100vw, 48vw"),
         "detail": img("product-detail", sizes="(max-width:860px) 100vw, 48vw"),
@@ -484,7 +493,11 @@ def shot_class(role):
     """Each image keeps its own shape; nothing is cropped to fit a template."""
     a = ASSETS[role]
     r = float(a["w"]) / a["h"]
-    return " wide" if r > 1.45 else (" four3" if r > 1.15 else "")
+    if r > 1.45:
+        return " wide"
+    if r > 1.15:
+        return " four3"
+    return " port" if r < 0.9 else ""
 
 
 def related(p):
@@ -522,9 +535,9 @@ def related(p):
     <div class="head"><div class="head-l"><p class="eyebrow">You may also like</p>
       <h2 class="d2">Complete the space.</h2></div>
       <div class="head-r"><p class="lede">The rest of the collection, chosen to sit together.</p></div></div>
-    <div class="coll-grid">%s</div>
+    <div class="coll-grid n%d">%s</div>
   </div>
-</section>""" % "".join(card(q) for q in rest)
+</section>""" % (len(rest), "".join(card(q) for q in rest))
 
 
 def product_page(p):
@@ -566,18 +579,12 @@ def product_page(p):
     care = "".join("<dt>%s</dt><dd>%s</dd>" % (k, v) for k, v in p["care"])
     included = "".join("<li>%s</li>" % x for x in p["included"])
 
+    dims_extra = ""
     if multi:
         dims_extra = ("<p style=\"margin-top:16px\">%s Profile thickness 12 mm. Mounts on a concealed "
                       "system; the kit and a printed installation guide are included in the box.</p>"
                       % p["weightNote"])
-        assure = [(icon("lock", 17), "Secure checkout"),
-                  (icon("box", 17), "Carefully packaged"),
-                  (icon("tool", 17), "Mounting kit included")]
-    else:
-        dims_extra = ""
-        assure = [(icon("lock", 17), "Secure checkout"),
-                  (icon("box", 17), "Carefully packaged"),
-                  (icon("bulb", 17), "E27 fitting, 2700K")]
+    assure = [(icon(k, 17), label) for k, label in p["assure"]]
 
     ed = p["editorial"]
     return """

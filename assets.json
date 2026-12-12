@@ -85,6 +85,41 @@
       "alt": "Scale drawing of the lamp: 48 cm overall height, 22 cm base width, 28 cm shade diameter, 20 cm shade height.",
       "surface": "paper"
     },
+    "vessel-main": {
+      "file": "vessel-main.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "The Forma Vessel standing alone on a plain warm backdrop, its rounded body tapering to a short, narrow neck.",
+      "surface": "stone"
+    },
+    "vessel-lifestyle": {
+      "file": "vessel-lifestyle.webp",
+      "w": 1344,
+      "h": 756,
+      "alt": "The vessel standing empty on a walnut console against a plaster wall, late light throwing its shadow sideways across the plaster.",
+      "surface": "stone"
+    },
+    "vessel-styled": {
+      "file": "vessel-styled.webp",
+      "w": 1344,
+      "h": 756,
+      "alt": "The vessel on the console holding a few bare dried branches, with a small dish and a book set down beside it.",
+      "surface": "stone"
+    },
+    "vessel-detail": {
+      "file": "vessel-detail.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "Close view of the shoulder and neck, showing the matte stoneware surface and its faint tonal variation.",
+      "surface": "stone"
+    },
+    "vessel-dimensions": {
+      "file": "vessel-dimensions.webp",
+      "w": 895,
+      "h": 1120,
+      "alt": "Scale drawing of the vessel: 34 cm overall height, 18 cm maximum width, 15 cm maximum depth, 5 cm opening diameter.",
+      "surface": "chalk"
+    },
     "brand-story": {
       "file": "brand-story.webp",
       "w": 895,
@@ -106,14 +141,6 @@
       "h": 1024,
       "alt": "",
       "slot": "The protective gift box, for the product page's included-items row.",
-      "surface": "chalk"
-    },
-    "collection-objects": {
-      "file": null,
-      "w": 1024,
-      "h": 1024,
-      "alt": "",
-      "slot": "Lead image for the Objects category, which is reserved and holds no product yet.",
       "surface": "chalk"
     }
   }

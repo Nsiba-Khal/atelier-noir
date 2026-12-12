@@ -233,7 +233,9 @@ svg{display:block}
 .card-img img{width:100%;height:100%;object-fit:cover;
   transition:transform .8s var(--ease)}
 .card:hover .card-img img{transform:scale(1.025)}
-.card-b{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-4);
+/* bottoms, not first baselines: a "From" price is two lines tall and a flat
+   price is one, and aligning the tops would leave them on different lines. */
+.card-b{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--sp-4);
   padding-top:var(--sp-4);border-top:var(--hair);margin-top:var(--sp-4)}
 .card-n{font-size:14px;font-weight:600;line-height:1.4}
 .card-d{font-size:13px;color:var(--ink-2);margin-top:4px;max-width:40ch}
@@ -245,7 +247,7 @@ svg{display:block}
 .feature{align-items:center}
 
 /* Two products, equal in size so neither outranks the other, set on a
-   stagger so the pair reads as a composition and not a marketplace row. */
+   row, each piece the same size as the next, none demoted. */
 .duo{row-gap:var(--sp-9)}
 .duo-i{grid-column:span 6;display:flex;flex-direction:column;gap:var(--sp-5);
   align-items:stretch;height:100%}
@@ -257,6 +259,10 @@ svg{display:block}
 .duo-txt .lede{max-width:40ch}
 /* prices and links line up across the pair however long the copy runs */
 .duo-txt .feature-price{margin-top:auto}
+/* three across divides the twelve columns evenly; the images stay square, so
+   the row reads as one line of equals whatever shape each photograph is. */
+.duo.n3 .duo-i{grid-column:span 4}
+.duo.n3 .duo-txt .lede{max-width:34ch}
 .feature-img{grid-column:1/8;background:var(--chalk)}
 .feature-img img{width:100%;aspect-ratio:1;object-fit:cover}
 .feature-txt{grid-column:9/13;display:flex;flex-direction:column;gap:var(--sp-5);
@@ -339,7 +345,11 @@ svg{display:block}
   letter-spacing:.06em;padding:8px 4px;min-height:44px}
 .coll-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap) var(--gap);
   margin-top:var(--sp-8)}
-.coll-grid > .card{grid-column:span 6}
+.coll-grid > .card{grid-column:span 4}
+/* a related row holds a fixed number, so it divides the width between them
+   instead of leaving the end of the row empty */
+.coll-grid.n2 > .card{grid-column:span 6}
+.coll-grid.n1 > .card{grid-column:span 6}
 .coll-note{margin-top:var(--sp-6);font-size:13px;color:var(--ink-2);
   max-width:52ch;line-height:1.8}
 .count{font-size:12px;color:var(--ink-2)}
@@ -357,6 +367,7 @@ svg{display:block}
 .shot img{width:100%;object-fit:cover;aspect-ratio:1}
 .shot.wide img{aspect-ratio:3/2}
 .shot.four3 img{aspect-ratio:4/3}
+.shot.port img{aspect-ratio:4/5}
 .info{grid-column:9/13;position:sticky;top:calc(var(--header-h) + 24px);
   align-self:start;padding-bottom:var(--sp-8)}
 .crumb{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
@@ -462,7 +473,7 @@ svg{display:block}
   .info{grid-column:8/13}
   .foot-brand{grid-column:1/13;margin-bottom:var(--sp-7)}
   .foot-col{grid-column:span 3}
-  .coll-grid > .card{grid-column:1/8}
+  .coll-grid > .card,.coll-grid.n2 > .card{grid-column:span 6}
   .coll-note{grid-column:1/13;margin-top:var(--sp-5)}
   .story-p{grid-column:1/10}
   .story-lede{grid-column:1/11}
@@ -493,12 +504,15 @@ svg{display:block}
   .gallery::-webkit-scrollbar{display:none}
   .gallery .shot{scroll-snap-align:center}
   .gallery .shot img,.gallery .shot.wide img{aspect-ratio:1}
+  .gallery .shot.port img{aspect-ratio:4/5}
   .info{position:static;padding-top:var(--sp-6);padding-bottom:var(--sp-7)}
   .news,.news-f{grid-column:1/13}
   .news-f{margin-top:var(--sp-5)}
   .foot-col{grid-column:span 6}
-  .coll-grid > .card{grid-column:span 12}
-  .duo-i{grid-column:1/13;height:auto}
+  .coll-grid > .card,.coll-grid.n2 > .card{grid-column:span 12}
+  /* the three-across rule is more specific than this one, so it has to be
+     named here too or the row stays three tiny columns on a phone */
+  .duo-i,.duo.n3 .duo-i{grid-column:1/13;height:auto}
   .pillars li{grid-template-columns:1fr;gap:var(--sp-3)}
   .story-p,.story-lede{grid-column:1/13}
   .story-img img{aspect-ratio:4/3}

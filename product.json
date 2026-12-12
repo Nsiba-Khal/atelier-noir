@@ -116,7 +116,21 @@
           "Walnut is a warm, mid-brown timber with a long, open grain that shifts between chocolate and honey as the light moves across it. No two panels carry the same figure, so the continents read as individual pieces rather than a printed surface.",
           "The matte finish keeps the wood tactile instead of glossy, and the three layers hold the piece 12 mm off the wall — enough for each shape to cast a soft shadow of its own through the day."
         ]
-      }
+      },
+      "assure": [
+        [
+          "lock",
+          "Secure checkout"
+        ],
+        [
+          "box",
+          "Carefully packaged"
+        ],
+        [
+          "tool",
+          "Mounting kit included"
+        ]
+      ]
     },
     {
       "handle": "arc-table-lamp",
@@ -225,7 +239,141 @@
           "The base is solid walnut rather than a veneer, so the curve is cut through the timber itself and the grain runs with the form instead of across it. Left matte, it keeps the slight warmth of the wood under lamplight and takes a fingerprint the way wood does.",
           "The shade is natural ivory linen. Woven rather than printed, it holds its own texture against the light: switched off it reads as a plain cylinder, switched on the weave shows through and the 2700K bulb turns the whole shade into the light source."
         ]
-      }
+      },
+      "assure": [
+        [
+          "lock",
+          "Secure checkout"
+        ],
+        [
+          "box",
+          "Carefully packaged"
+        ],
+        [
+          "bulb",
+          "E27 fitting, 2700K"
+        ]
+      ]
+    },
+    {
+      "handle": "forma-vessel",
+      "page": "forma-vessel.html",
+      "category": "Decorative Objects",
+      "nav": "Objects",
+      "title": "The Forma Vessel",
+      "shortTitle": "The Forma Vessel",
+      "cardMeta": "Decorative Objects · One size",
+      "hero": "vessel-main",
+      "from": 590,
+      "lede": "A sculptural expression of simplicity and form, shaped in stoneware and left matte.",
+      "body": "The Forma Vessel brings an architectural presence to any interior through its softly rounded silhouette, gently tapered shoulders and refined proportions. Crafted in stoneware ceramic, its warm chalk-ivory finish reveals subtle tonal variations and a beautifully understated texture. It is designed to be appreciated as an independent sculptural object, or styled with carefully selected branches and botanicals.",
+      "sizes": [
+        {
+          "id": "one",
+          "name": "One size",
+          "dims": "H 34 × W 18 cm",
+          "price": 590,
+          "default": true
+        }
+      ],
+      "specs": [
+        [
+          "Material",
+          "Stoneware ceramic."
+        ],
+        [
+          "Finish",
+          "Matte, softly textured."
+        ],
+        [
+          "Colour",
+          "Warm chalk ivory."
+        ],
+        [
+          "Form",
+          "Rounded body, gently tapered shoulders, narrow neck."
+        ],
+        [
+          "Silhouette",
+          "Organic and architectural."
+        ],
+        [
+          "Style",
+          "Sculptural contemporary."
+        ]
+      ],
+      "dimensions": [
+        [
+          "Overall height",
+          "34 cm."
+        ],
+        [
+          "Maximum width",
+          "18 cm."
+        ],
+        [
+          "Maximum depth",
+          "15 cm."
+        ],
+        [
+          "Opening diameter",
+          "5 cm."
+        ],
+        [
+          "Weight",
+          "1.6 kg."
+        ]
+      ],
+      "origin": "Designed in Europe.",
+      "weightNote": null,
+      "care": [
+        [
+          "Everyday care",
+          "Dust with a soft, dry cloth."
+        ],
+        [
+          "Marks",
+          "Wipe gently with a barely damp cloth and dry at once. Avoid abrasives and harsh cleaning products, which dull a matte surface."
+        ],
+        [
+          "Styling",
+          "Shown holding dry branches and botanicals."
+        ]
+      ],
+      "included": [
+        "Protective packaging",
+        "Care card"
+      ],
+      "assure": [
+        [
+          "lock",
+          "Secure checkout"
+        ],
+        [
+          "box",
+          "Carefully packaged"
+        ],
+        [
+          "vessel",
+          "Stoneware ceramic"
+        ]
+      ],
+      "editorial": {
+        "eyebrow": "Material",
+        "heading": "Stoneware, left matte.",
+        "image": "vessel-detail",
+        "paras": [
+          "The surface is left matte rather than glazed to a shine, so the piece reads as form first. Up close the chalk-ivory carries faint tonal variation across the body and a soft, open texture, and the light sits on it instead of bouncing off it — which is what lets a shape this plain hold a wall of its own.",
+          "The proportions do the rest. A full, rounded body draws in at the shoulder to a short neck barely wider than a stem, so the vessel reads as sculpture when it stands empty and still takes a few dry branches without looking like it was waiting for them."
+        ]
+      },
+      "gallery": [
+        "vessel-main",
+        "vessel-lifestyle",
+        "vessel-styled",
+        "vessel-detail",
+        "vessel-dimensions"
+      ]
     }
   ]
 }
