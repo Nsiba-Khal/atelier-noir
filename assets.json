@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for every image on the site. To swap an image, drop the new file in img/ and change only the `file` value here, then re-run build.py. Nothing else references an image path. A role with `file: null` renders as a reserved slot at the right ratio instead of a broken image. `surface` names the palette colour the image sits on; it is measured from the image's own border, not chosen.",
+  "_note": "Single source of truth for every image on the site. To swap an image, drop the new file in img/ and change only the `file` value here, then re-run build.py. Nothing else references an image path. Every role must name a file that exists; the build stops if one does not. `surface` names the palette colour the image sits on; it is measured from the image's own border, not chosen.",
   "roles": {
     "homepage-hero-desktop": {
       "file": "homepage-hero-desktop.webp",
@@ -99,14 +99,6 @@
       "alt": "The Solis clock seen at three-quarters on a pale surface: a rounded square of travertine with a recessed dial and slim brass hands.",
       "surface": "stone"
     },
-    "solis-front": {
-      "file": null,
-      "w": 895,
-      "h": 1120,
-      "alt": "The clock straight on, square to the camera.",
-      "slot": "Front-on studio view. Second in the gallery sequence; the gallery skips it until the file arrives.",
-      "surface": "stone"
-    },
     "solis-detail": {
       "file": "solis-detail.webp",
       "w": 895,
@@ -133,14 +125,6 @@
       "w": 895,
       "h": 1120,
       "alt": "Exploded drawing of the clock's six parts: brass hands, twelve brass baton markers, the recessed stone dial, the solid travertine casing, the quartz movement and the rear battery cover.",
-      "surface": "paper"
-    },
-    "solis-materials": {
-      "file": null,
-      "w": 895,
-      "h": 1120,
-      "alt": "Breakdown of the three materials the clock is made from.",
-      "slot": "Materials sheet — travertine, champagne brass and the quartz movement. Seventh in the gallery, and the picture for the Materials and craftsmanship section, which falls back to the dial close-up until it arrives.",
       "surface": "paper"
     },
     "solis-care": {
@@ -190,22 +174,6 @@
       "w": 895,
       "h": 1120,
       "alt": "The map on a quiet wall above a pale sofa, lit from one side.",
-      "surface": "chalk"
-    },
-    "room-before": {
-      "file": null,
-      "w": 1248,
-      "h": 832,
-      "alt": "The same wall before the map is mounted.",
-      "slot": "Empty-room frame for the before-and-after comparison. The section stays hidden until this arrives.",
-      "surface": "chalk"
-    },
-    "packaging": {
-      "file": null,
-      "w": 1024,
-      "h": 1024,
-      "alt": "",
-      "slot": "The protective gift box, for the product page's included-items row.",
       "surface": "chalk"
     }
   }

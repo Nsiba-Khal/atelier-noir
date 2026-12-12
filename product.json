@@ -625,12 +625,10 @@
       ],
       "gallery": [
         "solis-hero",
-        "solis-front",
         "solis-detail",
         "solis-lifestyle",
         "solis-dimensions",
         "solis-exploded",
-        "solis-materials",
         "solis-care"
       ]
     }

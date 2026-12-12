@@ -58,14 +58,9 @@ def icon(name, size=18, cls=""):
 
 # ───────────────────────────── images ─────────────────────────────
 def img(role, cls="", sizes=None, eager=False, ratio_cls=""):
-    """Render an asset by role. A role with no file becomes a reserved slot
-    at the right aspect ratio, never a broken image."""
+    """Render an asset by role. Every role names a file; main() checks that
+    before a page is written, so there is no missing-image case here."""
     a = ASSETS[role]
-    if not a.get("file"):
-        return (
-            '<div class="slot %s" style="aspect-ratio:%d/%d" data-asset="%s">'
-            '<p>%s</p></div>' % (cls, a["w"], a["h"], role, a.get("slot", "Image to follow."))
-        )
     return (
         '<img src="img/%s" alt="%s" width="%d" height="%d" class="%s" '
         'data-asset="%s" %s decoding="async"%s>'
@@ -73,10 +68,6 @@ def img(role, cls="", sizes=None, eager=False, ratio_cls=""):
            'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"',
            (' sizes="%s"' % sizes) if sizes else "")
     )
-
-
-def has(role):
-    return bool(ASSETS[role].get("file"))
 
 
 def panel(role, cls="", extra=""):
@@ -312,23 +303,6 @@ def card(p):
 
 # ───────────────────────────── home ─────────────────────────────
 def home():
-    before_after = ""
-    if has("room-before"):
-        before_after = """
-<section class="band band-t">
-  <div class="shell">
-    <div class="head">
-      <div class="head-l"><p class="eyebrow">Before and after</p>
-        <h2 class="d2">A different perspective.</h2></div>
-      <div class="head-r"><p class="lede">The same wall, before and after The World Map is mounted.</p></div>
-    </div>
-    <div class="grid">
-      <div style="grid-column:1/7">%s<p class="meta" style="margin-top:12px">Before</p></div>
-      <div style="grid-column:7/13">%s<p class="meta" style="margin-top:12px">After</p></div>
-    </div>
-  </div>
-</section>""" % (img("room-before"), img("product-angle"))
-
     return """
 <section>
   %(hero)s
@@ -401,7 +375,6 @@ def home():
     </div>
   </div>
 </section>
-%(ba)s
 <section class="band dark">
   <div class="shell statement">
     <p class="eyebrow">Atelier Noir</p>
@@ -429,7 +402,7 @@ def home():
         "count": {1: "One", 2: "Two", 3: "Three"}.get(len(PRODUCTS), str(len(PRODUCTS))),
         "story": img("brand-story", sizes="(max-width:860px) 100vw, 48vw"),
         "detail": img("product-detail", sizes="(max-width:860px) 100vw, 48vw"),
-        "arr": icon("right", 14), "ba": before_after, "news": newsletter(),
+        "arr": icon("right", 14), "news": newsletter(),
     }
 
 
@@ -469,8 +442,8 @@ def collection():
 
     <div class="coll-grid" id="coll-grid">%(cards)s</div>
     <p class="coll-note" id="coll-empty" hidden>Nothing in this category yet.</p>
-    <p class="coll-note">The collection is deliberately small. Objects is reserved for pieces still in
-      development and will open when the first of them is ready.</p>
+    <p class="coll-note">The collection is deliberately small: every piece is chosen to sit
+      with the others rather than to fill a catalogue.</p>
   </div>
 </section>
 
@@ -567,10 +540,7 @@ def product_page(p):
         <span class="dims" id="dims">%s</span>
       </div>""" % default["dims"]
 
-    # A gallery may name a picture that has not been supplied yet. The role
-    # holds its place in the sequence; the page shows what exists rather than
-    # an empty frame a shopper would read as a fault.
-    shown = [r for r in p["gallery"] if ASSETS[r]["file"]]
+    shown = p["gallery"]
     gallery = "".join(
         '<figure class="shot%s" style="background:var(--%s)" tabindex="0" role="button" '
         'aria-label="Enlarge image %d of %d">%s<span class="zoom" aria-hidden="true">%s</span></figure>'
@@ -638,8 +608,7 @@ def product_page(p):
 </section>""" % (" band-t" if i == 0 else "",
                  "var(--band)" if i == 0 else "0",
                  " rev" if i % 2 else "",
-                 img(e["image"] if ASSETS[e["image"]]["file"] else p["hero"],
-                     sizes="(max-width:860px) 100vw, 48vw"),
+                 img(e["image"], sizes="(max-width:860px) 100vw, 48vw"),
                  e["eyebrow"], e["heading"],
                  "".join('<p class="lede">%s</p>' % x for x in e["paras"]))
         for i, e in enumerate(eds))
@@ -815,11 +784,12 @@ def main():
     shutil.copy(os.path.join(HERE, "src", "js", "product.js"), DIST)
     io.open(os.path.join(DIST, "data.js"), "w", encoding="utf-8").write(data_js())
 
-    used = 0
+    missing = [k for k, a in ASSETS.items()
+               if not os.path.exists(os.path.join(HERE, "img", a["file"]))]
+    if missing:
+        raise SystemExit("no image file for: %s" % ", ".join(missing))
     for role, a in ASSETS.items():
-        if a.get("file"):
-            shutil.copy(os.path.join(HERE, "img", a["file"]), os.path.join(DIST, "img"))
-            used += 1
+        shutil.copy(os.path.join(HERE, "img", a["file"]), os.path.join(DIST, "img"))
 
     versions = {}
     for name in ("atelier.css", "site.js", "product.js", "data.js"):
@@ -857,7 +827,7 @@ def main():
         % ((PRODUCT["page"],) * 3))
 
     print("ATELIER NOIR")
-    print("  assets: %d in use, %d reserved" % (used, len(ASSETS) - used))
+    print("  assets: %d, every one present" % len(ASSETS))
     for fn, src in pages.items():
         src = stamp(src, versions)
         io.open(os.path.join(DIST, fn), "w", encoding="utf-8").write(src)
